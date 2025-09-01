@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Roque Rafael Proença — Analista de Dados & Dev Full Stack Python</title>
+    <meta name="description"
+        content="Portfólio profissional de Roque Rafael Proença: automação com Python, APIs REST, ETL, Power BI, Flask/Django e desenvolvimento Full Stack.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <style>
+        :root {
+            --bg: #0b1020;
+            --bg-soft: #0f1630;
+            --card: #121a3a;
+            --text: #e6eefc;
+            --muted: #9bb0d3;
+            --brand: #7aa2ff;
+            --brand-2: #00e0a4;
+            --line: #1e2a54;
+            --chip: #0d234f;
+            --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+            --radius: 16px;
+            --radius-lg: 24px;
+        }
+
+        [data-theme="light"] {
+            --bg: #f6f8ff;
+            --bg-soft: #ffffff;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --brand: #335dff;
+            --brand-2: #059669;
+            --line: #e5e7eb;
+            --chip: #eef2ff
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Arial, sans-serif;
+            background: radial-gradient(1200px 600px at 80% -10%, rgba(122, 162, 255, .15), transparent 60%), var(--bg);
+            color: var(--text);
+            line-height: 1.55
+        }
+
+        a {
+            color: var(--brand);
+            text-decoration: none
+        }
+
+        a:hover {
+            text-decoration: underline
+        }
+
+        img {
+            max-width: 100%;
+            display: block
+        }
+
+        .container {
+            width: min(1120px, 92%);
+            margin-inline: auto
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: color-mix(in oklab, var(--bg), transparent 12%);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0
+        }
+
+        .brand {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            font-weight: 800;
+            font-size: 1.05rem;
+            letter-spacing: .4px
+        }
+
+        .brand .logo {
+            height: 34px;
+            width: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            display: grid;
+            place-items: center;
+            color: white;
+            font-weight: 900;
+            box-shadow: var(--shadow)
+        }
+
+        .nav a {
+            margin-left: 18px;
+            font-weight: 600;
+            color: var(--text)
+        }
+
+        .nav a:hover {
+            color: var(--brand)
+        }
+
+        .right-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--text);
+            font-weight: 600;
+            box-shadow: var(--shadow)
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, .25)
+        }
+
+        .btn.primary {
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            border: none;
+            color: white
+        }
+
+        .icon {
+            width: 18px;
+            height: 18px;
+            display: inline-block
+        }
+
+        /* Hero */
+        .hero {
+            padding: 64px 0 36px;
+            border-bottom: 1px solid var(--line);
+            background: radial-gradient(600px 240px at 10% 10%, rgba(0, 224, 164, .14), transparent 60%)
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.25fr .9fr;
+            gap: 32px;
+            align-items: center
+        }
+
+        .kpi {
+            display: flex;
+            gap: 16px;
+            margin-top: 24px;
+            flex-wrap: wrap
+        }
+
+        .chip {
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: var(--chip);
+            border: 1px solid var(--line);
+            font-weight: 600;
+            color: var(--muted)
+        }
+
+        .title {
+            font-size: clamp(1.8rem, 2.6vw, 3rem);
+            line-height: 1.15;
+            margin: 8px 0 6px
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-weight: 500
+        }
+
+        .hero-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow)
+        }
+
+        /* Sections */
+        section {
+            padding: 56px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            margin: 0 0 20px
+        }
+
+        .section-head {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 22px
+        }
+
+        .section-desc {
+            color: var(--muted)
+        }
+
+        /* Grid & Cards */
+        .grid {
+            display: grid;
+            gap: 16px
+        }
+
+        .grid.cols-3 {
+            grid-template-columns: repeat(3, 1fr)
+        }
+
+        .grid.cols-2 {
+            grid-template-columns: repeat(2, 1fr)
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 18px;
+            box-shadow: var(--shadow)
+        }
+
+        .card h3 {
+            margin: 0 0 8px;
+            font-size: 1.05rem
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--muted)
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            margin-left: 10px
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 11px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--line)
+        }
+
+        .tl-item {
+            position: relative;
+            padding-left: 36px;
+            margin: 14px 0
+        }
+
+        .tl-item::before {
+            content: "";
+            position: absolute;
+            left: 4px;
+            top: 4px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            box-shadow: 0 0 0 4px color-mix(in oklab, var(--brand), transparent 70%)
+        }
+
+        /* Skills */
+        .skills {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--line);
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: var(--bg-soft);
+            font-weight: 600
+        }
+
+        .tag i {
+            font-size: 20px
+        }
+
+        /* Gallery */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        .filters .btn {
+            padding: 8px 12px
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px
+        }
+
+        .project {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            background: var(--bg-soft)
+        }
+
+        .project img {
+            height: 180px;
+            width: 100%;
+            object-fit: cover
+        }
+
+        .project .meta {
+            position: absolute;
+            inset: auto 0 0 0;
+            background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .7));
+            padding: 12px
+        }
+
+        .project .meta h4 {
+            margin: 0;
+            font-size: 1rem;
+            color: #fff
+        }
+
+        .project .meta span {
+            color: #d1d5db;
+            font-size: .85rem
+        }
+
+        /* Contact */
+        form {
+            display: grid;
+            gap: 12px
+        }
+
+        input,
+        textarea {
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: var(--bg-soft);
+            color: var(--text)
+        }
+
+        textarea {
+            min-height: 120px
+        }
+
+        /* Footer */
+        footer {
+            padding: 28px 0;
+            color: var(--muted)
+        }
+
+        .social {
+            display: flex;
+            gap: 12px
+        }
+
+        .social a {
+            display: grid;
+            place-items: center;
+            height: 40px;
+            width: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: var(--card)
+        }
+
+        /* Utilities */
+        .row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap
+        }
+
+        .hidden {
+            display: none
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .center {
+            text-align: center
+        }
+
+        /* Responsive */
+        @media (max-width: 920px) {
+            .hero-grid {
+                grid-template-columns: 1fr
+            }
+
+            .skills {
+                grid-template-columns: 1fr
+            }
+
+            .grid.cols-3 {
+                grid-template-columns: 1fr
+            }
+
+            .gallery {
+                grid-template-columns: 1fr
+            }
+        }
+
+
+        /* Esconde o nav em telas pequenas */
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 64px;
+                /* altura do header */
+                right: 0;
+                background: var(--card);
+                border: 1px solid var(--line);
+                border-radius: 12px;
+                padding: 16px;
+                box-shadow: var(--shadow);
+                z-index: 99;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .right-actions {
+                display: none;
+                /* some no mobile ou ajusta se quiser */
+            }
+        }
+    </style>
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Roque Rafael Proença",
+    "jobTitle": "Analista de Dados e Desenvolvedor Full Stack Python",
+    "email": "mailto:roque.dados@gmail.com",
+    "telephone": "+5532991075164",
+    "address": {"@type":"PostalAddress","addressLocality":"Juiz de Fora","addressRegion":"MG","addressCountry":"BR"},
+    "url": "#",
+    "sameAs": ["https://github.com/seu-usuario","https://www.linkedin.com/in/seu-perfil"]
+  }
+  </script>
+</head>
+
+<body>
+  <header>
+  <div class="container nav">
+    <div class="brand"><span class="logo">RR</span> Roque Rafael Proença</div>
+
+    <!-- Botão hamburguer -->
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+
+    <nav id="menu" class="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#skills">Skills</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#curriculo">Currículo</a>
+      <a href="#contato">Contato</a>
+    </nav>
+
+    <div class="right-actions">
+      <button id="themeToggle" class="btn" title="Alternar tema" aria-label="Alternar tema">🌙</button>
+      <a class="btn primary" href="#contato">Fale comigo</a>
+    </div>
+  </div>
+</header>
+
+
+    <main>
+        <!-- HERO -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <span class="chip">Juiz de Fora — MG</span>
+                    <h1 class="title">Analista de Dados & Dev Full‑Stack <span
+                            style="background:linear-gradient(90deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent">Python</span>
+                    </h1>
+                    <p class="subtitle">Automação ponta a ponta com Python, APIs REST, ETL e dashboards (Power BI).
+                        Experiência em Flask/Django, integrações e dados de ERP (TOTVS RM, Fluig, GED). Foco em clareza,
+                        rastreabilidade e impacto na decisão.</p>
+                    <div class="kpi">
+                        <span class="chip">APIs & Integrações</span>
+                        <span class="chip">ETL & Automação</span>
+                        <span class="chip">Power BI & Relatórios</span>
+                        <span class="chip">Web Apps (Flask/Django)</span>
+                    </div>
+
+                </div>
+                <div class="hero-card">
+                    <h3 style="margin:0 0 8px">Stack principal</h3>
+                    <div class="tags" aria-label="Tecnologias">
+                        <span class="tag"><i class="devicon-python-plain"></i> Python</span>
+                        <span class="tag"><i class="devicon-pandas-plain"></i> pandas</span>
+                        <span class="tag"><i class="devicon-django-plain"></i> Django</span>
+                        <span class="tag"><i class="devicon-flask-original"></i> Flask</span>
+                        <span class="tag"><i class="devicon-fastapi-plain"></i> FastAPI</span>
+                        <span class="tag"><i class="devicon-postgresql-plain"></i> SQL</span>
+                        <span class="tag"><i class="devicon-powerbi-plain"></i> Power BI</span>
+                        <span class="tag"><i class="devicon-html5-plain"></i> HTML</span>
+                        <span class="tag"><i class="devicon-css3-plain"></i> CSS</span>
+                        <span class="tag"><i class="devicon-javascript-plain"></i> JavaScript</span>
+                        <span class="tag"><i class="devicon-nodejs-plain"></i> Node.js</span>
+                        <span class="tag"><i class="devicon-git-plain"></i> Git/GitHub</span>
+                        <span class="tag"><i class="devicon-trello-plain"></i> Documentação & Workflow</span>
+                    </div>
+                    <p class="muted" style="margin-top:10px">Links úteis:
+                        <a href="https://www.python.org/" target="_blank" rel="noopener">Python</a> ·
+                        <a href="https://pandas.pydata.org/" target="_blank" rel="noopener">pandas</a> ·
+                        <a href="https://flask.palletsprojects.com/" target="_blank" rel="noopener">Flask</a> ·
+                        <a href="https://www.djangoproject.com/" target="_blank" rel="noopener">Django</a> ·
+                        <a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener">FastAPI</a> ·
+                        <a href="https://learn.microsoft.com/power-bi/" target="_blank" rel="noopener">Power BI</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOBRE -->
+        <section id="sobre">
+            <div class="container grid cols-2">
+                <div>
+                    <h2>Sobre mim</h2>
+                    <p>Sou especialista em automação de processos, com experiência prática em Python, Excel, Power BI e
+                        integrações via APIs REST. Transformo tarefas manuais em soluções automatizadas, rastreáveis e
+                        confiáveis, gerando eficiência e redução de erros. Atuo desde a extração/tratamento de dados até
+                        a entrega em relatórios e dashboards interativos, sempre com foco em resultado.</p>
+                    <p>Também desenvolvo aplicações web com Python (Flask/Django) integrando frontend (HTML, CSS,
+                        JavaScript) e bancos SQL. <br> <br> Tenho vivência com plataformas corporativas como TOTVS RM,
+                        Fluig e
+                        GED.</p>
+                    <div class="row">
+                        <div class="card">
+                            <strong>Local</strong>
+                            <div class="muted">Juiz de Fora — MG</div>
+                        </div>
+                        <div class="card">
+                            <strong>E‑mail</strong>
+                            <div class="muted">roque.dados@gmail.com</div>
+                        </div>
+                        <div class="card">
+                            <strong>Telefone</strong>
+                            <div class="muted">(32) 99107‑5164</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 style="margin-top:0">Diferenciais</h3>
+                    <ul>
+                        <li>Soluções orientadas a metas e entregas.</li>
+                        <li>Visão sistêmica e pensamento analítico.</li>
+                        <li>Autonomia, clareza e documentação.</li>
+                        <li>Foco em integração entre sistemas e escalabilidade.</li>
+                    </ul>
+                    <h3>Formação</h3>
+                    <p>Tecnólogo em Análise e Desenvolvimento de Sistemas - Conclusão de 2025 — Uni Estácio - Juiz de
+                        Fora/MG.</p>
+                    <br>
+                    <p>Médio Técnico - Processamento de Dados - Conclusão de 2005 — Colégio José Fonseca - Rio de
+                        Janeiro.</p>
+                    <br>
+                    <h3>Idiomas</h3>
+                    <p>Português (Nativo) · Inglês (Intermediário — leitura técnica, documentação e APIs).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Hard & Soft Skills</h2>
+                    <div class="section-desc">Pilares que sustentam minhas entregas do dia a dia.</div>
+                </div>
+                <div class="skills">
+                    <div class="card">
+                        <h3>Hard Skills</h3>
+                        <div class="tags">
+                            <span class="tag"><i class="devicon-python-plain"></i> Python (pandas, requests, openpyxl,
+                                matplotlib)</span>
+                            <span class="tag"><i class="devicon-flask-original"></i> Flask & <i
+                                    class="devicon-django-plain"></i> Django</span>
+                            <span class="tag"><i class="devicon-fastapi-plain"></i> FastAPI</span>
+                            <span class="tag"><i class="devicon-microsoftsqlserver-plain"></i> SQL (PostgreSQL/SQL
+                                Server)</span>
+                            <span class="tag"><i class="devicon-powerbi-plain"></i> Power BI</span>
+                            <span class="tag"><i class="devicon-html5-plain"></i> HTML</span>
+                            <span class="tag"><i class="devicon-css3-plain"></i> CSS</span>
+                            <span class="tag"><i class="devicon-javascript-plain"></i> JavaScript</span>
+                            <span class="tag"><i class="devicon-nodejs-plain"></i> Node.js</span>
+                            <span class="tag"><i class="devicon-git-plain"></i> Git, GitHub</span>
+                            <span class="tag"><i class="devicon-trello-plain"></i> Documentação e Workflow</span>
+                            <span class="tag">APIs REST & Integrações</span>
+                            <span class="tag">ETL, automações, agendamentos</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Soft Skills</h3>
+                        <div class="tags">
+                            <span class="tag">Comunicação clara</span>
+                            <span class="tag">Organização & documentação</span>
+                            <span class="tag">Foco em resultado</span>
+                            <span class="tag">Visão sistêmica</span>
+                            <span class="tag">Autonomia</span>
+                            <span class="tag">Trabalho em equipe</span>
+                            <span class="tag">Resolução de problemas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIÊNCIA -->
+        <section id="experiencia">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Experiência</h2>
+                    <div class="section-desc">Histórico recente e principais entregas.</div>
+                </div>
+                <div class="timeline">
+
+                    <div class="tl-item">
+                        <h3>Desenvolvedor Python & Analista de Dados Freelance</h3>
+                        <div class="muted">jan/2024 — atual</div>
+                        <ul>
+                            <li>Desenvolvimento de aplicações Python sob demanda para automação de processos
+                                corporativos.</li>
+                            <li>Criação de APIs REST (Flask, FastAPI) integrando bancos SQL e serviços externos.</li>
+                            <li>Consultoria em análise de dados com Power BI, dashboards e storytelling visual.</li>
+                            <li>Projetos de ETL, tratamento de dados e integrações com sistemas de terceiros.</li>
+                            <li>Atuação como desenvolvedor full stack em projetos de clientes, unindo frontend (HTML,
+                                CSS, JS) e backend em Python.</li>
+                            <li>Suporte contínuo a empresas em melhorias de workflow e automação de relatórios.</li>
+                        </ul>
+                    </div>
+
+                    <div class="tl-item">
+                        <h3>Analista Desenvolvedor — Hospital e Maternidade Therezinha de Jesus (Juiz de Fora/MG)</h3>
+                        <div class="muted">mai/2023 — dez/2023 (8 meses)</div>
+                        <ul>
+                            <li>Automatização de extração e entrega de dados do ERP TOTVS RM (Folha, Financeiro,
+                                Educacional).</li>
+                            <li>Integração entre sistemas via APIs REST, banco de dados e serviços web.</li>
+                            <li>Fluxos automatizados em Python para alimentar relatórios e dashboards.</li>
+                            <li>Power BI para consolidação e visualização de indicadores.</li>
+                            <li>Uso do Fluig para automação de processos (formulários, workflows, GED).</li>
+                            <li>Suporte a RH, Finanças, Compras e Controladoria com entregas recorrentes.</li>
+                            <li>Documentação e manutenção com foco em rastreabilidade.</li>
+                        </ul>
+                    </div>
+
+                    <div class="tl-item">
+                        <h3>Analista de Dados — Rede D'Or São Luiz (Rio de Janeiro/RJ)</h3>
+                        <div class="muted">jan/2022 — mar/2023 (1 ano e 3 meses)</div>
+                        <ul>
+                            <li>Automação em Python para coleta e estruturação de dados hospitalares.</li>
+                            <li>Dashboards no Power BI com indicadores de produtividade, agendamento e atendimento.</li>
+                            <li>Integração com APIs e bancos SQL para cruzamento e análise.</li>
+                            <li>Redução de 40% no tempo de geração de relatórios gerenciais.</li>
+                        </ul>
+                    </div>
+
+                    <div class="tl-item">
+                        <h3>Analista de BI Júnior — Agência Kindle (Rio de Janeiro/RJ)</h3>
+                        <div class="muted">jan/2021 — dez/2021 (1 ano)</div>
+                        <ul>
+                            <li>Manutenção/expansão de dashboards de performance (Facebook Ads, Google Ads).</li>
+                            <li>Rotinas de ETL com Python (pandas, requests) e conexão com APIs externas.</li>
+                            <li>Limpeza, tratamento e organização de datasets em Excel e SQL.</li>
+                            <li>Apresentação de insights mensais para o time de marketing.</li>
+                        </ul>
+                    </div>
+
+                    <div class="tl-item">
+                        <h3>Profissional de Moda & Modelagem — Indústria Têxtil</h3>
+                        <div class="muted">2005 — 2020 (+15 anos)</div>
+                        <ul>
+                            <li>Atuação em modelagem, encaixe e gradação com foco em moda feminina.</li>
+                            <li>Especialista em CAD Audaces, com experiência em criação de bases e padronagens.</li>
+                            <li>Participação em coleções de grandes marcas nacionais: <b>Animale, Farm, Maria Filó,
+                                    Afghan,
+                                    Skunk.</b> </li>
+                            <li>Liderança e gestão de equipe de corte e pilotagem, coordenando processos da ficha
+                                técnica à produção.</li>
+                            <li>Controle de custos e otimização de aproveitamento de tecido, garantindo eficiência e
+                                redução de desperdícios.</li>
+                            <li>Integração entre equipes de estilo, desenvolvimento e produção para assegurar qualidade
+                                e prazos.</li>
+                            <li>Reconhecimento pela precisão técnica e adequação ao perfil de cada marca.</li>
+                        </ul>
+                    </div>
+
+
+                </div>
+
+                <div class="row" style="margin-top:16px">
+                    <a class="btn" href="#projetos">Ver projetos</a>
+                    <a id="curriculo" class="btn" href="./currículo_roque_rafael_dev.pdf" download>Baixar CV (PDF)</a>
+                    <a class="btn" href="mailto:roque.dados@gmail.com">roque.dados@gmail.com</a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PROJETOS -->
+        <section id="projetos">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Projetos</h2>
+                    <div class="row">
+                        <div class="filters">
+                            <button class="btn" data-filter="all">Todos</button>
+                            <button class="btn" data-filter="python">Python</button>
+                            <button class="btn" data-filter="api">APIs</button>
+                            <button class="btn" data-filter="bi">BI/Dashboards</button>
+                            <button class="btn" data-filter="web">Web</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery" id="gallery">
+                    <!-- Card exemplo (duplique e ajuste os links/imagens) -->
+                    <a class="project" data-tags="python api bi" href="https://github.com/Roque-Pro/dash_jobs"
+                        target="_blank" rel="noopener">
+                        <img src="./img/dash_jobs.jpg" alt="Dashboard Browser" />
+                        <div class="meta">
+                            <h4>Dashboard de RH</h4><span>Python | JavaScript | Api Pandas ! Chart.Js</span>
+                        </div>
+                    </a>
+                    <a class="project" data-tags="python api" href="https://github.com/Roque-Pro/advpy" target="_blank"
+                        rel="noopener">
+                        <img src="./img/nexos.PNG" alt="Flask App" />
+                        <div class="meta">
+                            <h4>Automação Jurídica</h4><span>Python | IA | Fast Api | Atendimento | JWT </span>
+                        </div>
+                    </a>
+                    <a class="project" data-tags="web" href="https://pagenexos.netlify.app/" target="_blank"
+                        rel="noopener">
+                        <img src="./img/cap2.PNG" alt="Web site responsivo Nexos" />
+                        <div class="meta">
+                            <h4>Site Nexos</h4><span>HTML | CSS | JavaScript | Tailwind</span>
+                        </div>
+                    </a>
+                    <a class="project" data-tags="python bi" href="https://github.com/Roque-Pro/dashboard-producao-moda"
+                        target="_blank" rel="noopener">
+                        <img src="./img/dash_moda.PNG" alt="Django App" />
+                        <div class="meta">
+                            <h4>Dashboard de Produção de Moda</h4><span>Python ! Plotly | JavaScript | Bootstrap</span>
+                        </div>
+                    </a>
+                    <a class="project" data-tags="python api" href="https://github.com/Roque-Pro/davm" target="_blank"
+                        rel="noopener">
+                        <img src="./img/vendas_mkt.PNG" alt="Python App - Dashboard vendas e marketing" />
+                        <div class="meta">
+                            <h4>Painel de Vendas e Marketing</h4><span>Python | Plotly | Pandas | Flask | Flexbox
+                            </span>
+                        </div>
+                    </a>
+                    <a class="project" data-tags="api" href="https://github.com/Roque-Pro/api-python-flask"
+                        target="_blank" rel="noopener">
+                        <img src="./img/api.webp" alt="Backend" />
+                        <div class="meta">
+                            <h4>Api Python Flask</h4><span>Python | Flask | SQLAlchemy</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTATO -->
+        <section id="contato">
+            <div class="container grid cols-2">
+                <div>
+                    <h2>Contato</h2>
+                    <p class="section-desc">Quer conversar sobre um projeto, vaga ou consultoria? Envie uma mensagem ou
+                        use os canais abaixo.</p>
+                    <div class="row">
+                        <a class="btn" href="https://wa.me/5532991075164">Whatsapp</a>
+                        <a class="btn" href="https://github.com/Roque-Pro" target="_blank" rel="noopener">GitHub</a>
+                        <a class="btn" href="https://www.linkedin.com/in/roque-rafael-proen%C3%A7a-63a543112/"
+                            target="_blank" rel="noopener">LinkedIn</a>
+                        <a class="btn" href="mailto:roque.dados@gmail.com">E‑mail</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <form id="contactForm" onsubmit="return handleSubmit(event)">
+                        <input required name="nome" placeholder="Seu nome" />
+                        <input required name="email" type="email" placeholder="Seu e‑mail" />
+                        <textarea required name="mensagem" placeholder="Sua mensagem"></textarea>
+                        <button class="btn primary" type="submit">Enviar</button>
+                        <small id="formMsg" class="muted"></small>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container row" style="align-items:center;justify-content:space-between">
+            <div>© <span id="year"></span> Roque Rafael Proença. Todos os direitos reservados.</div>
+            <div class="social">
+                <a href="https://github.com/Roque-Pro" target="_blank" rel="noopener" title="GitHub"><i
+                        class="devicon-github-original"></i></a>
+                <a href="www.linkedin.com/in/roque-rafael-proença-63a543112" target="_blank" rel="noopener"
+                    title="LinkedIn"><i class="devicon-linkedin-plain"></i></a>
+                <a href="mailto:roque.dados@gmail.com" title="E‑mail">✉️</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tema
+        const root = document.documentElement;
+        const themeBtn = document.getElementById('themeToggle');
+        const stored = localStorage.getItem('theme');
+        if (stored) { document.body.setAttribute('data-theme', stored) }
+        themeBtn.addEventListener('click', () => {
+            const next = document.body.getAttribute('data-theme') === 'light' ? '' : 'light';
+            if (next) { document.body.setAttribute('data-theme', next) } else { document.body.removeAttribute('data-theme') }
+            localStorage.setItem('theme', next);
+            themeBtn.textContent = next === 'light' ? '🌙' : '🌞';
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => { const id = a.getAttribute('href'); if (id.length > 1) { e.preventDefault(); document.querySelector(id).scrollIntoView({ behavior: 'smooth' }); } })
+        });
+
+        // Ano
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Filtro galeria
+        const gallery = document.getElementById('gallery');
+        document.querySelectorAll('[data-filter]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const f = btn.dataset.filter;
+                gallery.querySelectorAll('.project').forEach(card => {
+                    const ok = f === 'all' || card.dataset.tags.includes(f);
+                    card.style.display = ok ? '' : 'none';
+                });
+            })
+        })
+
+        // Form (demo)
+        function handleSubmit(e) {
+            e.preventDefault();
+            const data = Object.fromEntries(new FormData(e.target).entries());
+            const msg = document.getElementById('formMsg');
+            msg.textContent = `Obrigado, ${data.nome}! Vou retornar em breve.`;
+            e.target.reset();
+            return false;
+        }
+
+        const menuToggle = document.getElementById("menuToggle");
+        const menu = document.getElementById("menu");
+
+        menuToggle.addEventListener("click", () => {
+            menu.classList.toggle("show");
+        });
+    </script>
+</body>
+
+</html>
